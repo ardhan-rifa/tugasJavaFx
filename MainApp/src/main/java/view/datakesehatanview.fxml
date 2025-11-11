@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+
+<BorderPane xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.example.project.controller.DataKesehatanController">
+
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+
+            <HBox spacing="10">
+                <VBox spacing="5">
+                    <Label text="Nama"/>
+                    <TextField fx:id="txtNama"/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Tanggal"/>
+                    <DatePicker fx:id="datePicker"/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Suhu Tubuh (°C)"/>
+                    <Slider fx:id="sliderSuhu" prefWidth="180"/>
+                </VBox>
+
+                <VBox spacing="5">
+                    <Label text="Keterangan"/>
+                    <TextArea fx:id="txtKeterangan" prefRowCount="2" prefColumnCount="15"/>
+                </VBox>
+            </HBox>
+
+            <HBox spacing="10">
+                <Button fx:id="btnTambah" text="Tambah" onAction="#handleTambah"/>
+                <Button fx:id="btnUpdate" text="Update" onAction="#handleUpdate"/>
+                <Button fx:id="btnHapus" text="Hapus" onAction="#handleHapus"/>
+                <Button fx:id="btnClear" text="Clear" onAction="#handleClear"/>
+            </HBox>
+
+            <TableView fx:id="tableView">
+                <columns>
+                    <TableColumn fx:id="colNama" text="Nama" prefWidth="120"/>
+                    <TableColumn fx:id="colTanggal" text="Tanggal" prefWidth="120"/>
+                    <TableColumn fx:id="colSuhu" text="Suhu Tubuh" prefWidth="120"/>
+                    <TableColumn fx:id="colKeterangan" text="Keterangan" prefWidth="200"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+</BorderPane>
